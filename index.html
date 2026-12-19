@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leyla &amp; Rüzgar — Defter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fdf6f9;
+      --bg-card: #ffffff;
+      --bg-soft-pink: #fae4ee;
+      --bg-soft-orange: #fff0e3;
+      --ink-main: #3b2621;
+      --ink-muted: #6e514b;
+      --tulip-light: #f5bfd6;
+      --tulip-rose: #df82aa;
+      --tulip-deep: #b84d7b;
+      --orange-warm: #f4a462;
+      --orange-deep: #cf6d28;
+      --chestnut: #4b2b22;
+      --line: #ebd1dd;
+      --shadow: 0 16px 38px rgba(75, 43, 34, 0.08);
+      --r-xl: 28px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(245, 191, 214, 0.55), transparent 38%),
+        radial-gradient(circle at 92% 14%, rgba(244, 164, 98, 0.3), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(223, 130, 170, 0.22), transparent 48%);
+      min-height: 100vh;
+      padding: 32px 20px 72px;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 22px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .eye-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tulip-light), var(--orange-warm));
+      border: 1.5px solid var(--line);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      color: var(--chestnut);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: clamp(0.9rem, 1.4vw, 1rem);
+      color: var(--ink-muted);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--bg-soft-pink);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 4px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--chestnut);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      min-height: 40px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--chestnut);
+      color: #ffffff;
+    }
+
+    /* Audio Player Card */
+    .player-card {
+      background: linear-gradient(120deg, #ffffff 0%, #fff4f8 58%, #fff7ef 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 22px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .track-meta {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .track-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tulip-deep);
+      background: var(--bg-soft-pink);
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      margin-bottom: 8px;
+    }
+
+    .track-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+      font-weight: 600;
+      color: var(--chestnut);
+    }
+
+    .track-hint {
+      font-size: clamp(0.9rem, 1.3vw, 0.98rem);
+      color: var(--ink-main);
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--chestnut);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-soft-pink);
+      border-color: var(--tulip-rose);
+      transform: translateY(-1px);
+    }
+
+    .btn.main {
+      background: var(--tulip-deep);
+      border-color: var(--tulip-deep);
+      color: #ffffff;
+    }
+
+    .btn.main:hover {
+      background: #9f3e68;
+    }
+
+    .vol-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft-orange);
+      border: 1px solid #f2d5ba;
+      border-radius: var(--r-pill);
+      padding: 8px 14px;
+      min-height: 42px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--chestnut);
+    }
+
+    input[type="range"] {
+      accent-color: var(--orange-deep);
+      width: 96px;
+      cursor: pointer;
+    }
+
+    .progress-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .seek-bar {
+      flex: 1;
+      accent-color: var(--tulip-deep);
+      min-width: 0;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.3rem, 2vw, 1.5rem);
+      color: var(--chestnut);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .fav-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .fav-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .fav-box:hover {
+      border-color: var(--tulip-rose);
+      transform: translateY(-2px);
+    }
+
+    .fav-box.wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(90deg, #fdf6f9 0%, #fff6ee 100%);
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .fav-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .fav-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--chestnut);
+      margin: 3px 0 6px;
+    }
+
+    .fav-text {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Notes */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--tulip-light);
+      color: var(--chestnut);
+      border-color: var(--tulip-rose);
+    }
+
+    .note-card {
+      background: linear-gradient(180deg, #fffcfd 0%, #fdf1f6 100%);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--tulip-deep);
+      border-radius: var(--r-lg);
+      padding: 24px;
+    }
+
+    .note-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--chestnut);
+      margin-bottom: 12px;
+    }
+
+    .note-body {
+      font-size: 1.02rem;
+      color: var(--ink-main);
+      margin-bottom: 16px;
+    }
+
+    .note-sign {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      color: var(--tulip-deep);
+      font-size: 1.02rem;
+    }
+
+    /* Mobile & Tablet Adaptation */
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 48px;
+      }
+
+      .header,
+      .player-card,
+      .card {
+        padding: 18px 16px;
+        border-radius: 22px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .lang-group {
+        width: 100%;
+      }
+
+      .lang-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+      }
+
+      .vol-pill {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .vol-pill input[type="range"] {
+        flex: 1;
+        width: auto;
+      }
+
+      .controls a.btn {
+        flex: 1 1 100%;
+      }
+
+      .fav-list {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs .tab {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="songPlayer" src="sarki.mp3" preload="metadata"></audio>
+
+  <div class="wrap">
+    <header class="header">
+      <div class="identity">
+        <div class="eye-avatar" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M2.2 12C4.8 7.6 8.2 5.8 12 5.8C15.8 5.8 19.2 7.6 21.8 12C19.2 16.4 15.8 18.2 12 18.2C8.2 18.2 4.8 16.4 2.2 12Z" fill="#ffffff" stroke="#4b2b22" stroke-width="1.6"/>
+            <circle cx="12" cy="12" r="4.3" fill="#4b2b22"/>
+            <circle cx="10.5" cy="10.6" r="1.4" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title" id="uiTitle">Leyla &amp; Rüzgar</h1>
+          <p class="subtitle" id="uiSub">Leyloş için açık pembe lale ve portakal defteri</p>
+        </div>
+      </div>
+
+      <div class="lang-group" role="group" aria-label="Language">
+        <button class="lang-btn active" id="btnTr" type="button" onclick="setLang('tr')">Türkçe</button>
+        <button class="lang-btn" id="btnAz" type="button" onclick="setLang('az')">Azərbaycanca</button>
+      </div>
+    </header>
+
+    <section class="player-card" aria-label="Music controls">
+      <div class="track-meta">
+        <span class="track-tag" id="uiTag">Şarkı Oynatıcı</span>
+        <div class="track-name">Şamil Veliyev — Nefesin duydum</div>
+        <div class="track-hint" id="uiHint">seni seven biri senin isteklerin üzerine koydu 💙🤍 ;D</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn main" id="playBtn" type="button" onclick="togglePlay()">
+          <span id="playText">Sesi Aç</span>
+        </button>
+        <button class="btn" id="muteBtn" type="button" onclick="toggleMute()">
+          <span id="muteText">Sustur</span>
+        </button>
+        <div class="vol-pill">
+          <label for="volSlider" id="volText">Ses</label>
+          <input id="volSlider" type="range" min="0" max="100" value="65" oninput="changeVol(this.value)" />
+          <span id="volPct">65%</span>
+        </div>
+        <a
+          class="btn"
+          id="searchLink"
+          href="https://www.youtube.com/results?search_query=%C5%9Eamil+Veliyev+Nefesin+duydum"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Şarkıyı Bul</a>
+      </div>
+
+      <div class="progress-row">
+        <span id="curTime">0:00</span>
+        <input class="seek-bar" id="seekBar" type="range" min="0" max="100" value="0" step="0.1" oninput="seekSong(this.value)" />
+        <span id="durTime">0:00</span>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="card-title" id="uiFavTitle">Leyloş'un Sevilenleri</h2>
+        <p class="card-sub" id="uiFavSub">Pembe, açık pembe lale, at, portakal ve kahverengi göz.</p>
+
+        <div class="fav-list">
+          <article class="fav-box">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" fill="#f5bfd6" stroke="#b84d7b" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="fav-kicker" id="kColor">Renk</div>
+            <div class="fav-name" id="vColor">Pembe</div>
+            <p class="fav-text" id="tColor">Sayfanın yumuşak pembe dokusu.</p>
+          </article>
+
+          <article class="fav-box">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20V11" stroke="#558a63" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 16C9.6 16 8 14.5 8 12.5" stroke="#558a63" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M7 5.5C7 9.5 9.2 12 12 12C14.8 12 17 9.5 17 5.5L14.5 7.5L12 5L9.5 7.5L7 5.5Z" fill="#f5bfd6" stroke="#b84d7b" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="fav-kicker" id="kFlower">Çiçek</div>
+            <div class="fav-name" id="vFlower">Açık Pembe Lale</div>
+            <p class="fav-text" id="tFlower">Pembeye yakın açık tonlarda lale.</p>
+          </article>
+
+          <article class="fav-box">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M6 18L9.5 8.5L14.5 6.5L18.5 9L17 11.5L14 11L12.5 18H6Z" fill="#f4a462" stroke="#4b2b22" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="14.8" cy="8.5" r="1" fill="#4b2b22"/>
+              </svg>
+            </div>
+            <div class="fav-kicker" id="kAnimal">Hayvan</div>
+            <div class="fav-name" id="vAnimal">At</div>
+            <p class="fav-text" id="tAnimal">Rüzgar gibi özgür ve kıvrak.</p>
+          </article>
+
+          <article class="fav-box">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="13" r="7.5" fill="#f4a462" stroke="#cf6d28" stroke-width="1.6"/>
+                <path d="M12 5.5C12 3.8 13.4 2.8 14.8 3" stroke="#558a63" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="14.2" cy="5.2" rx="2.4" ry="1.2" fill="#77ad85"/>
+              </svg>
+            </div>
+            <div class="fav-kicker" id="kFruit">Meyve</div>
+            <div class="fav-name" id="vFruit">Portakal</div>
+            <p class="fav-text" id="tFruit">Canlı ve tatlı portakal ferahlığı.</p>
+          </article>
+
+          <article class="fav-box wide">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M2.2 12C4.8 7.6 8.2 5.8 12 5.8C15.8 5.8 19.2 7.6 21.8 12C19.2 16.4 15.8 18.2 12 18.2C8.2 18.2 4.8 16.4 2.2 12Z" fill="#ffffff" stroke="#4b2b22" stroke-width="1.6"/>
+                <circle cx="12" cy="12" r="4.2" fill="#4b2b22"/>
+                <circle cx="10.6" cy="10.7" r="1.3" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div class="fav-kicker" id="kEye">Göz</div>
+            <div class="fav-name" id="vEye">Kahverengi Göz</div>
+            <p class="fav-text" id="tEye">Sıcak kahverengi bakışlar, günün en güzel detayı.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title" id="uiNotesTitle">Rüzgar'dan Leyloş'a</h2>
+        <p class="card-sub" id="uiNotesSub">Notlar arasında geçiş yapabilirsin, lalem.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tab0" type="button" onclick="pickNote(0)">Not 1</button>
+          <button class="tab" id="tab1" type="button" onclick="pickNote(1)">Not 2</button>
+          <button class="tab" id="tab2" type="button" onclick="pickNote(2)">Not 3</button>
+        </div>
+
+        <div class="note-card">
+          <h3 class="note-heading" id="noteH">Canım Leyloş'um</h3>
+          <p class="note-body" id="noteP">
+            Açık pembe lale, portakal, kahverengi gözlerin ve Şamil Veliyev - Nefesin duydum... Ben Rüzgar, her satırda senin yanındayım lalem.
+          </p>
+          <div class="note-sign" id="noteS">— Rüzgar</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const audio = document.getElementById('songPlayer');
+    const seekBar = document.getElementById('seekBar');
+
+    let lang = 'tr';
+    let noteIdx = 0;
+    audio.volume = 0.65;
+
+    const dict = {
+      tr: {
+        title: 'Leyla & Rüzgar',
+        sub: 'Leyloş için açık pembe lale ve portakal defteri',
+        tag: 'Şarkı Oynatıcı',
+        hint: 'seni seven biri senin isteklerin üzerine koydu 💙🤍 ;D',
+        playOpen: 'Sesi Aç',
+        playPause: 'Duraklat',
+        mute: 'Sustur',
+        unmute: 'Sesi Açıkla',
+        vol: 'Ses',
+        search: 'Şarkıyı Bul',
+        favTitle: "Leyloş'un Sevilenleri",
+        favSub: 'Pembe, açık pembe lale, at, portakal ve kahverengi göz.',
+        kColor: 'Renk', vColor: 'Pembe', tColor: 'Sayfanın yumuşak pembe dokusu.',
+        kFlower: 'Çiçek', vFlower: 'Açık Pembe Lale', tFlower: 'Pembeye yakın açık tonlarda lale.',
+        kAnimal: 'Hayvan', vAnimal: 'At', tAnimal: 'Rüzgar gibi özgür ve kıvrak.',
+        kFruit: 'Meyve', vFruit: 'Portakal', tFruit: 'Canlı ve tatlı portakal ferahlığı.',
+        kEye: 'Göz', vEye: 'Kahverengi Göz', tEye: 'Sıcak kahverengi bakışlar, günün en güzel detayı.',
+        notesTitle: "Rüzgar'dan Leyloş'a",
+        notesSub: 'Notlar arasında geçiş yapabilirsin, lalem.',
+        tabs: ['Not 1', 'Not 2', 'Not 3'],
+        notes: [
+          {
+            h: "Canım Leyloş'um",
+            p: 'Açık pembe lale, portakal, kahverengi gözlerin ve Şamil Veliyev - Nefesin duydum... Ben Rüzgar, her satırda senin yanındayım lalem.',
+            s: '— Rüzgar'
+          },
+          {
+            h: 'Açık Pembe Lale & Portakal',
+            p: 'Açık pembe bir lale gibi zarif, portakal gibi iç açıcı bir gün olsun Leyloş. Şarkı açıldığında aklına ilk ben geleyim, lalem.',
+            s: '— Rüzgar'
+          },
+          {
+            h: 'Kahverengi Gözler',
+            p: 'Kahverengi gözlerin ve atlar gibi koşan o güzel enerjinle bu defter hep senin. Rüzgar hep buralarda, Leyloş.',
+            s: '— Rüzgar'
+          }
+        ]
+      },
+      az: {
+        title: 'Leyla & Rüzgar',
+        sub: 'Leyloş üçün açıq çəhrayı lalə və portağal dəftəri',
+        tag: 'Mahnı Pleyeri',
+        hint: 'səni sevən biri sənin istəklərin əsasında qoydu 💙🤍 ;D',
+        playOpen: 'Səsi Aç',
+        playPause: 'Dayandır',
+        mute: 'Səssiz Et',
+        unmute: 'Səsi Qaytar',
+        vol: 'Səs',
+        search: 'Mahnını Tap',
+        favTitle: 'Leyloşun Sevdikləri',
+        favSub: 'Çəhrayı, açıq çəhrayı lalə, at, portağal və qəhvəyi göz.',
+        kColor: 'Rəng', vColor: 'Çəhrayı', tColor: 'Səhifənin yumşaq çəhrayı çalarları.',
+        kFlower: 'Çiçək', vFlower: 'Açıq Çəhrayı Lalə', tFlower: 'Çəhrayıya yaxın açıq tonlarda lalə.',
+        kAnimal: 'Heyvan', vAnimal: 'At', tAnimal: 'Rüzgar kimi azad və çevik.',
+        kFruit: 'Meyvə', vFruit: 'Portağal', tFruit: 'Təravətli və şirin portağal.',
+        kEye: 'Göz', vEye: 'Qəhvəyi Göz', tEye: 'İsti qəhvəyi baxışlar, günün ən xoş detalı.',
+        notesTitle: 'Rüzgardan Leyloşa',
+        notesSub: 'Qeydlər arasında keçid edə bilərsən, laləm.',
+        tabs: ['Qeyd 1', 'Qeyd 2', 'Qeyd 3'],
+        notes: [
+          {
+            h: 'Əziz Leyloşum',
+            p: 'Açıq çəhrayı lalə, portağal, qəhvəyi gözlərin və Şamil Veliyev - Nefesin duydum... Mən Rüzgar, hər sətirdə sənin yanındayam laləm.',
+            s: '— Rüzgar'
+          },
+          {
+            h: 'Açıq Çəhrayı Lalə & Portağal',
+            p: 'Açıq çəhrayı lalə kimi zərif, portağal kimi işıqlı bir gün olsun Leyloş. Mahnı səslənəndə ağlına ilk mən gəlim, laləm.',
+            s: '— Rüzgar'
+          },
+          {
+            h: 'Qəhvəyi Gözlər',
+            p: 'Qəhvəyi gözlərin və atlar kimi sərbəst enerjinlə bu dəftər həmişə sənindir. Rüzgar həmişə buradadır, Leyloş.',
+            s: '— Rüzgar'
+          }
+        ]
+      }
+    };
+
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.getElementById('btnTr').classList.toggle('active', next === 'tr');
+      document.getElementById('btnAz').classList.toggle('active', next === 'az');
+
+      const d = dict[next];
+      document.getElementById('uiTitle').textContent = d.title;
+      document.getElementById('uiSub').textContent = d.sub;
+      document.getElementById('uiTag').textContent = d.tag;
+      document.getElementById('uiHint').textContent = d.hint;
+      document.getElementById('playText').textContent = audio.paused ? d.playOpen : d.playPause;
+      document.getElementById('muteText').textContent = audio.muted ? d.unmute : d.mute;
+      document.getElementById('volText').textContent = d.vol;
+      document.getElementById('searchLink').textContent = d.search;
+      document.getElementById('uiFavTitle').textContent = d.favTitle;
+      document.getElementById('uiFavSub').textContent = d.favSub;
+
+      ['Color', 'Flower', 'Animal', 'Fruit', 'Eye'].forEach((key) => {
+        document.getElementById('k' + key).textContent = d['k' + key];
+        document.getElementById('v' + key).textContent = d['v' + key];
+        document.getElementById('t' + key).textContent = d['t' + key];
+      });
+
+      document.getElementById('uiNotesTitle').textContent = d.notesTitle;
+      document.getElementById('uiNotesSub').textContent = d.notesSub;
+      d.tabs.forEach((label, i) => {
+        document.getElementById('tab' + i).textContent = label;
+      });
+
+      drawNote();
+    }
+
+    function pickNote(i) {
+      noteIdx = i;
+      [0, 1, 2].forEach((idx) => {
+        document.getElementById('tab' + idx).classList.toggle('active', idx === i);
+      });
+      drawNote();
+    }
+
+    function drawNote() {
+      const n = dict[lang].notes[noteIdx];
+      document.getElementById('noteH').textContent = n.h;
+      document.getElementById('noteP').textContent = n.p;
+      document.getElementById('noteS').textContent = n.s;
+    }
+
+    function togglePlay() {
+      const d = dict[lang];
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        document.getElementById('playText').textContent = d.playPause;
+      } else {
+        audio.pause();
+        document.getElementById('playText').textContent = d.playOpen;
+      }
+    }
+
+    function toggleMute() {
+      const d = dict[lang];
+      audio.muted = !audio.muted;
+      document.getElementById('muteText').textContent = audio.muted ? d.unmute : d.mute;
+    }
+
+    function changeVol(val) {
+      const num = Number(val);
+      audio.volume = num / 100;
+      document.getElementById('volPct').textContent = num + '%';
+      if (num > 0 && audio.muted) {
+        audio.muted = false;
+        document.getElementById('muteText').textContent = dict[lang].mute;
+      }
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      seekBar.max = audio.duration || 100;
+      document.getElementById('durTime').textContent = fmtTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      seekBar.value = audio.currentTime || 0;
+      document.getElementById('curTime').textContent = fmtTime(audio.currentTime);
+    });
+
+    audio.addEventListener('ended', () => {
+      document.getElementById('playText').textContent = dict[lang].playOpen;
+    });
+
+    function seekSong(val) {
+      audio.currentTime = Number(val);
+    }
+  </script>
+</body>
+</html>
